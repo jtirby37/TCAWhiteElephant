@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null && data.child('meta/host').val() === auth.uid",
+        ".write": "auth != null && ((!data.exists() && auth.token.firebase.sign_in_provider === 'password' && newData.child('meta/host').val() === auth.uid) || (data.child('meta/host').val() === auth.uid && newData.child('meta/host').val() === auth.uid))",
+        "meta": { ".read": "auth != null" },
+        "state": { ".read": "auth != null" },
+        "submissions": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('meta/open').val() === true && !root.child('rooms').child($room).child('state').exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['name','title','description','product','image','wrap','updatedAt'])",
+            "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 70" },
+            "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+            "description": { ".validate": "newData.isString() && newData.val().length <= 700" },
+            "product": { ".validate": "newData.isString() && newData.val().length <= 1200" },
+            "image": { ".validate": "newData.isString() && newData.val().length <= 170000" },
+            "wrap": { ".validate": "newData.val() === 'cranberry' || newData.val() === 'evergreen' || newData.val() === 'midnight' || newData.val() === 'champagne' || newData.val() === 'ivory'" },
+            "updatedAt": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "votes": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('submissions').child($uid).exists() && root.child('rooms').child($room).child('state/phase').val() === 'finished' && !root.child('rooms').child($room).child('state/awards').exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['best','funniest','wild'])",
+            "best": { ".validate": "newData.isString() && root.child('rooms').child($room).child('state/gifts').child(newData.val()).exists()" },
+            "funniest": { ".validate": "newData.isString() && root.child('rooms').child($room).child('state/gifts').child(newData.val()).exists()" },
+            "wild": { ".validate": "newData.isString() && root.child('rooms').child($room).child('state/gifts').child(newData.val()).exists()" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 /* Pure game logic; no browser or Firebase dependencies. */
-export const DEFAULTS={maxSteals:2,seconds:60,finalSwap:true,immediateBack:false,ownGift:false,freeze:true};
+export const DEFAULTS={maxSteals:3,seconds:60,finalSwap:true,immediateBack:false,ownGift:false,freeze:true};
 const fail=m=>{throw new Error(m)};
 const clone=x=>JSON.parse(JSON.stringify(x));
 export function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -14,7 +14,7 @@ export function setup(submissions,order,now=Date.now(),giftOrder=shuffle(Object.
  const {state}=newGame(submissions,order,now);const mapping={};giftOrder.forEach((id,i)=>{const gid='g'+(i+1);mapping[gid]=id;state.gifts[gid].wrap=submissions[id].wrap||'cranberry'});return {state,mapping};
 }
 export function giftOf(s,id){return Object.keys(s.gifts).find(k=>s.gifts[k].owner===id)}
-export function frozen(g){return g.steals>=2}
+export function frozen(g){return g.steals>=3}
 function name(s,id){return s.players[id]?.name||'Player'}
 function log(s,text,now){s.log=[...(s.log||[]),{at:now,text}].slice(-150)}
 function timer(s,now){s.deadline=now+60000;s.remaining=60000;s.paused=false}

@@ -2,3 +2,45 @@
 
 /* Tripoli Christmas edition */
 header{background:#791f32;border-bottom:3px solid #d7b46c;color:#fff7e3}.hero{background:radial-gradient(ellipse at 95% 5%,#315b45,#102c25 68%)}.hero:after{content:"❄"}.brandmark{font-size:32px}.gold{background:#dfc28b;color:#17352c}.board-mode{background:#102c25}.turn-banner{background:#791f32;color:#fff7e3}.turn-banner .muted{color:#f7e8c5}body:not(.board-mode){background-color:#f8f5ed;background-image:radial-gradient(circle,#b78d4320 1px,transparent 1px);background-size:24px 24px}footer{font-weight:600}
+
+/* Christmas mobile design fix */
+
+.hero::before,
+.hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero {
+  background: linear-gradient(
+    135deg, #102c25, #315b45
+  );
+  border: 1px solid #d7b46c;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.hero h1 {
+  color: #fff7e3;
+  line-height: 1.1;
+}
+
+.hero p {
+  color: #f4eddf;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero a,
+  .hero button {
+    position: relative;
+    z-index: 2;
+  }
+}
